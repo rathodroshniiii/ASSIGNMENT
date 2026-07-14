@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathWise - College Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f4f7fc; }
+        .container { max-width: 1400px; margin: auto; padding: 20px; }
+
+        /* Header */
+        .header { background: #071841; color: white; padding: 25px; border-radius: 15px; margin-bottom: 25px; }
+        .header h1 { font-size: clamp(24px, 5vw, 35px); }
+
+        /* Predictor Layout */
+        .predictor { display: grid; grid-template-columns: 350px 1fr; gap: 25px; }
+        .filter-box { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); height: fit-content; }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 6px; font-weight: 500; }
+        .input-group input, .input-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+
+        /* Updated Buttons */
+        .predict-btn { 
+            width: 100%; padding: 14px; background: #31c85b; color: white; 
+            border: none; border-radius: 10px; font-size: 16px; font-weight: 600; 
+            cursor: pointer; transition: 0.3s; 
+        }
+        .predict-btn:hover { background: #28a64d; }
+
+        .save-btn { 
+            background: #1b55f5; color: white; border: none; 
+            padding: 8px 12px; border-radius: 6px; cursor: pointer; transition: 0.3s; 
+        }
+        .save-btn:hover { background: #1443c0; }
+
+        /* Results */
+        .result-area { display: flex; flex-direction: column; gap: 20px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .stat-card { background: white; padding: 20px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .stat-card h2 { color: #31c85b; font-size: 35px; }
+
+        /* Table */
+        .table-box { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 500px; }
+        th { background: #071841; color: white; padding: 12px; }
+        td { padding: 12px; border-bottom: 1px solid #eee; text-align: center; }
+        .match { background: #31c85b; color: white; padding: 5px 10px; border-radius: 20px; font-size: 12px; }
+        
+        .ai-box { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+
+        /* Responsive Breakpoints */
+        @media(max-width: 1000px) {
+            .predictor { grid-template-columns: 1fr; }
+        }
+        @media(max-width: 600px) {
+            .header { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 College Predictor</h1>
+            <p>Find the best colleges based on your marks and preferences.</p>
+        </div>
+
+        <div class="predictor">
+            <div class="filter-box">
+                <h2>Student Details</h2>
+                <div class="input-group"><label>Admission Type</label><select><option>Diploma</option></select></div>
+                <div class="input-group"><label>Marks / Percentile</label><input type="number" placeholder="Enter Marks"></div>
+                <div class="input-group"><label>Category</label><select><option>OPEN</option><option>OBC</option></select></div>
+                <div class="input-group"><label>Branch Preference</label><select><option>Computer</option></select></div>
+                <div class="input-group"><label>Budget Fees</label><select><option>Below ₹20,000</option></select></div>
+                <div class="input-group"><label>Location</label><select><option>Pune</option></select></div>
+                <button class="predict-btn">Predict Colleges</button>
+            </div>
+
+            <div class="result-area">
+                <div class="stats">
+                    <div class="stat-card"><h2>87%</h2><p>Admission Chance</p></div>
+                    <div class="stat-card"><h2>18</h2><p>Recommended Colleges</p></div>
+                    <div class="stat-card"><h2>6</h2><p>Scholarships Found</p></div>
+                </div>
+
+                <div class="ai-box">
+                    <h3>🤖 AI Recommendation</h3>
+                    <p>Based on your profile, Computer Engineering colleges in Pune have the highest admission probability.</p>
+                </div>
+
+                <div class="table-box">
+                    <h3>Recommended Colleges</h3>
+                    <br>
+                    <table>
+                        <tr><th>College</th><th>Branch</th><th>Fees</th><th>Match</th><th>Action</th></tr>
+                        <tr><td>GP Pune</td><td>Computer</td><td>₹18,000</td><td><span class="match">95%</span></td><td><button class="save-btn">Save</button></td></tr>
+                        <tr><td>PCCOE</td><td>Computer</td><td>₹65,000</td><td><span class="match">90%</span></td><td><button class="save-btn">Save</button></td></tr>
+                        <tr><td>VJTI Mumbai</td><td>IT</td><td>₹22,000</td><td><span class="match">88%</span></td><td><button class="save-btn">Save</button></td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

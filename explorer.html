@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PathWise - College Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: #f4f7fc; }
+    
+    .container { padding: 20px; max-width: 1400px; margin: auto; }
+
+    /* Header */
+    .header { background: #071841; color: white; padding: 25px; border-radius: 15px; margin-bottom: 25px; }
+    .search-bar { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    .search-bar input { flex: 1; min-width: 200px; padding: 14px; border: none; border-radius: 10px; }
+    .search-bar button { padding: 14px 25px; border: none; background: #31c85b; color: white; border-radius: 10px; cursor: pointer; }
+
+    /* Layout */
+    .layout { display: grid; grid-template-columns: 300px 1fr; gap: 25px; }
+    
+    /* Filters */
+    .filters { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); height: fit-content; }
+    .filters select { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 8px; }
+
+    /* College Grid */
+    .college-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .college-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+    .college-image { height: 180px; background: linear-gradient(135deg,#1b55f5,#31c85b); }
+    .college-content { padding: 20px; }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+        .layout { grid-template-columns: 1fr; }
+        .filters { margin-bottom: 20px; }
+    }
+
+    @media (max-width: 500px) {
+        .container { padding: 10px; }
+        .search-bar input { width: 100%; }
+        .search-bar button { width: 100%; }
+        .college-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🏫 College Explorer</h1>
+        <p>Search, compare and explore colleges across Maharashtra.</p>
+        <div class="search-bar">
+            <input type="text" placeholder="Search College Name...">
+            <button>Search</button>
+        </div>
+    </div>
+
+    <div class="layout">
+        <div class="filters">
+            <h3>Filters</h3>
+            <select><option>Select City</option><option>Pune</option><option>Mumbai</option></select>
+            <select><option>Select Branch</option><option>Computer</option></select>
+            <select><option>Fees Range</option><option>Below ₹20K</option></select>
+            <select><option>Scholarship</option><option>Available</option></select>
+            <select><option>College Type</option><option>Government</option><option>Private</option></select>
+        </div>
+
+        <div class="college-grid" id="college-grid">
+            <h3 style="grid-column: 1/-1; text-align: center; color: #666; margin-top: 20px;">
+                Loading live data from server...
+            </h3>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const grid = document.getElementById("college-grid");
+
+        fetch("http://localhost:5000/api/colleges")
+        .then(response => response.json())
+        .then(colleges => {
+            console.log(colleges);
+            grid.innerHTML = "<h2>Data Found</h2>";
+        })
+        .catch(error => {
+            console.log(error);
+            grid.innerHTML = `<h3 style="grid-column: 1/-1; color:red; text-align:center;">Could not connect to server.</h3>`;
+        });
+    });
+</script>
+
+</body>
+</html>
